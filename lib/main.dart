@@ -1,4 +1,4 @@
-import 'package:login_app/home_screen.dart';
+import 'package:login_app/login_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
         fontFamily: GoogleFonts.lato().fontFamily,
       ),
       debugShowCheckedModeBanner: false,
-      home: HomeScreen()
+      home: LoginScreen()
     );
   }
 }
