@@ -9,6 +9,8 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  String name = "";
+  bool isChanged = false;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -20,7 +22,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Image.asset('assets/images/login_image.png'),
               SizedBox(height: 20),
               Text(
-                'Welcome',
+                'Welcome $name',
                 style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
               ),
               Padding(
@@ -35,6 +37,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         hintText: 'Enter UserName',
                         labelText: 'UserName',
                       ),
+                      onChanged: ((value) {
+                        name = value;
+                        setState(() {});
+                      }),
                     ),
                     SizedBox(height: 10),
                     TextFormField(
@@ -45,26 +51,62 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     SizedBox(height: 20),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
-                        foregroundColor: Colors.white,
-                        minimumSize: Size(150, 40),
-                      ),
-                      onPressed: () {
+
+                    InkWell(
+                      onTap: () async {
+                        setState(() {
+                          isChanged = true;
+                        });
+                        await Future.delayed(Duration(seconds: 1));
                         Navigator.push(
                           context,
                           MaterialPageRoute(builder: (context) => HomeScreen()),
                         );
                       },
-                      child: Text(
-                        'Login',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
+                      child: AnimatedContainer(
+                        duration: Duration(seconds: 1),
+                        height: 50,
+                        width: isChanged ? 50 : 150,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: Colors.deepPurpleAccent,
+                          borderRadius: BorderRadius.circular(
+                            isChanged ? 50 : 8,
+                          ),
                         ),
+                        child: isChanged
+                            ? Icon(Icons.check, color: Colors.white, size: 35)
+                            : Text(
+                                'Login',
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                       ),
                     ),
+
+                    // ElevatedButton(
+                    //   style: ElevatedButton.styleFrom(
+                    //     backgroundColor: Colors.blue,
+                    //     foregroundColor: Colors.white,
+                    //     minimumSize: Size(150, 40),
+                    //   ),
+                    //   onPressed: () {
+                    //     Navigator.push(
+                    //       context,
+                    //       MaterialPageRoute(builder: (context) => HomeScreen()),
+                    //     );
+                    //   },
+                    //   child: Text(
+                    //     'Login',
+                    //     style: TextStyle(
+                    //       fontSize: 20,
+                    //       fontWeight: FontWeight.bold,
+                    //     ),
+                    //   ),
+                    // ),
                   ],
                 ),
               ),
