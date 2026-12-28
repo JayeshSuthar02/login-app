@@ -1,3 +1,4 @@
+import 'package:login_app/widgets/drawer.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -11,12 +12,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Home'),),
-      drawer: Drawer(),
-      body: SafeArea(child: Center(
-        child: Text('HomeScreen'),
-      )),
+      appBar: AppBar(centerTitle: true, title: Text('Home')),
+      drawer: DrawerPage(),
+      body: SafeArea(child: Center(child: Text('HomeScreen'))),
     );
   }
 }
-
