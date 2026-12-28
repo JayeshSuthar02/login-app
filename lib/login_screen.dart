@@ -35,22 +35,22 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
-          child: Form(
-            key: formKey,
-            child: Column(
-              children: [
-                SizedBox(height: 40),
-                Image.asset('assets/images/login_image.png'),
-                SizedBox(height: 20),
-                Text(
-                  'Welcome $name',
-                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+          child: Column(
+            children: [
+              SizedBox(height: 40),
+              Image.asset('assets/images/login_image.png'),
+              SizedBox(height: 20),
+              Text(
+                'Welcome $name',
+                style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold,color: Colors.black),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 10,
+                  horizontal: 26,
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 10,
-                    horizontal: 26,
-                  ),
+                child: Form(
+                  key: formKey,
                   child: Column(
                     children: [
                       TextFormField(
@@ -120,8 +120,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

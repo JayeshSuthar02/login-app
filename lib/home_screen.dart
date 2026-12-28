@@ -12,7 +12,13 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(centerTitle: true, title: Text('Home')),
+      appBar: AppBar(
+        centerTitle: true,
+        title: Text(
+          'Home',
+          style: TextStyle(fontWeight: FontWeight.w500, fontSize: 26),
+        ),
+      ),
       drawer: DrawerPage(),
       body: SafeArea(child: Center(child: Text('HomeScreen'))),
     );
