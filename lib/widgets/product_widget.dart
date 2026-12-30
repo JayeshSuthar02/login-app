@@ -1,0 +1,76 @@
+import 'package:login_app/models/product_model.dart';
+import 'package:material_ui/material_ui.dart';
+
+class ProductWidget extends StatelessWidget {
+  const ProductWidget({super.key, required this.products});
+  final List<ProductModel> products;
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 10,
+        mainAxisSpacing: 10,
+        childAspectRatio: 0.6,
+      ),
+      itemCount: products.length,
+      itemBuilder: (context, index) {
+        final item = products[index];
+        return Card(
+          clipBehavior: Clip.antiAlias,
+          shadowColor: Colors.red,
+          elevation: 0.5,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
+          ),
+          color: Colors.white60,
+          child: GridTile(
+            header: Container(
+              decoration: BoxDecoration(color: Colors.deepPurple),
+              padding: EdgeInsets.all(8),
+              child: Text(
+                item.title,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+            footer: Container(
+              color: Colors.white,
+              padding: EdgeInsets.all(8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        '₹${item.discountPercentage}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.red,
+                          decoration: TextDecoration.lineThrough,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        '₹${item.price}',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                  Text(item.description, maxLines: 2, softWrap: true),
+                ],
+              ),
+            ),
+
+            child: Image.network(item.thumbnail, fit: BoxFit.contain),
+          ),
+        );
+      },
+    );
+  }
+}

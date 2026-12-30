@@ -42,7 +42,11 @@ class _LoginScreenState extends State<LoginScreen> {
               SizedBox(height: 20),
               Text(
                 'Welcome $name',
-                style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold,color: Colors.black),
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(
