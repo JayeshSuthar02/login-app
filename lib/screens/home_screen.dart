@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/cupertino.dart';
 import 'package:login_app/models/product_model.dart';
 import 'package:login_app/widgets/drawer.dart';
 import 'package:login_app/widgets/product_widget.dart';
@@ -47,14 +46,6 @@ class _HomeScreenState extends State<HomeScreen> {
           'Home',
           style: TextStyle(fontWeight: FontWeight.w500, fontSize: 26),
         ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: CircleAvatar(
-              child: IconButton(onPressed: () {}, icon: Icon(Icons.person)),
-            ),
-          ),
-        ],
       ),
       drawer: DrawerPage(),
       body: SafeArea(
@@ -95,27 +86,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
         ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        items: [
-          BottomNavigationBarItem(
-            icon: Icon(CupertinoIcons.home),
-            label: "HOME",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(CupertinoIcons.heart),
-            label: 'WISHLIST',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(CupertinoIcons.cart),
-            label: 'CART',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(CupertinoIcons.profile_circled),
-            label: 'PROFILE',
-          ),
-        ],
       ),
     );
   }

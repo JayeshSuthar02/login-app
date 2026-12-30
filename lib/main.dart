@@ -1,4 +1,4 @@
-import 'package:login_app/login_screen.dart';
+import 'package:login_app/screens/auth/login_screen.dart';
 import 'package:login_app/widgets/themes.dart';
 import 'package:material_ui/material_ui.dart';
 

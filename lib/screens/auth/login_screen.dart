@@ -1,4 +1,6 @@
-import 'package:login_app/home_screen.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:login_app/home_page.dart';
+import 'package:login_app/screens/auth/signUp_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -11,6 +13,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   String name = "";
   bool isChanged = false;
+  bool isShow = false;
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   void moveToHome() async {
@@ -21,7 +24,7 @@ class _LoginScreenState extends State<LoginScreen> {
       await Future.delayed(Duration(seconds: 1));
       await Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => HomeScreen()),
+        MaterialPageRoute(builder: (context) => HomePage()),
       );
       setState(() {
         isChanged = false;
@@ -75,10 +78,20 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       SizedBox(height: 10),
                       TextFormField(
-                        obscureText: true,
+                        obscureText: isShow,
                         decoration: InputDecoration(
                           hintText: 'Enter Password',
                           labelText: 'Password',
+                          suffixIcon: IconButton(
+                            onPressed: () {
+                              setState(() {
+                                isShow = !isShow;
+                              });
+                            },
+                            icon: isShow
+                                ? Icon(CupertinoIcons.eye)
+                                : Icon(CupertinoIcons.eye_slash),
+                          ),
                         ),
                         validator: (value) {
                           if (value!.isEmpty) {
@@ -89,6 +102,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           }
                           return null;
                         },
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          TextButton(
+                            onPressed: () {},
+                            child: Text('Forgot Password'),
+                          ),
+                        ],
                       ),
                       SizedBox(height: 20),
 
@@ -120,6 +142,23 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                           ),
                         ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text('Don\'t have an account '),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => SignupScreen(),
+                                ),
+                              );
+                            },
+                            child: Text('Sign Up'),
+                          ),
+                        ],
                       ),
                     ],
                   ),

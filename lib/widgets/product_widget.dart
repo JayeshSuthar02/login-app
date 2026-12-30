@@ -1,4 +1,5 @@
 import 'package:login_app/models/product_model.dart';
+import 'package:login_app/screens/home_details_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProductWidget extends StatelessWidget {
@@ -24,50 +25,60 @@ class ProductWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(15),
           ),
           color: Colors.white60,
-          child: GridTile(
-            header: Container(
-              decoration: BoxDecoration(color: Colors.deepPurple),
-              padding: EdgeInsets.all(8),
-              child: Text(
-                item.title,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+          child: InkWell(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => HomeDetailsScreen(products: item),
+                ),
+              );
+            },
+            child: GridTile(
+              header: Container(
+                decoration: BoxDecoration(color: Colors.deepPurple),
+                padding: EdgeInsets.all(8),
+                child: Text(
+                  item.title,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
                 ),
               ),
-            ),
-            footer: Container(
-              color: Colors.white,
-              padding: EdgeInsets.all(8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        '₹${item.discountPercentage}',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.red,
-                          decoration: TextDecoration.lineThrough,
+              footer: Container(
+                color: Colors.white,
+                padding: EdgeInsets.all(8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          '₹${item.discountPercentage}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.red,
+                            decoration: TextDecoration.lineThrough,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        '₹${item.price}',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                    ],
-                  ),
-                  Text(item.description, maxLines: 2, softWrap: true),
-                ],
+                        const SizedBox(width: 8),
+                        Text(
+                          '₹${item.price}',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                    Text(item.description, maxLines: 2, softWrap: true),
+                  ],
+                ),
               ),
-            ),
 
-            child: Image.network(item.thumbnail, fit: BoxFit.contain),
+              child: Image.network(item.thumbnail, fit: BoxFit.contain),
+            ),
           ),
         );
       },
