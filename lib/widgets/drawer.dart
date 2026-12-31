@@ -10,25 +10,37 @@ class DrawerPage extends StatelessWidget {
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe3pqrAMuNdVLVLSMsZXqPrOzAoiyEMojGnqO8UIIE6Q&s';
     return Drawer(
       child: Container(
-        color: Colors.deepPurple,
+        color: Theme.of(context).drawerTheme.backgroundColor,
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
               padding: EdgeInsets.zero,
               child: UserAccountsDrawerHeader(
-                decoration: BoxDecoration(color: Colors.deepPurple),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).drawerTheme.backgroundColor,
+                ),
                 margin: EdgeInsets.zero,
-                accountName: Text('Jayesh'),
-                accountEmail: Text('Jayesh@gmail.com'),
+                accountName: Text(
+                  'Jayesh',
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                ),
+                accountEmail: Text(
+                  'Jayesh@gmail.com',
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                ),
                 currentAccountPicture: CircleAvatar(
                   backgroundImage: NetworkImage(imageUrl),
                 ),
               ),
             ),
-            drawerList('Home', CupertinoIcons.home),
-            drawerList('Profile', CupertinoIcons.profile_circled),
-            drawerList('Email', CupertinoIcons.mail),
+            drawerList('Home', CupertinoIcons.home, context),
+            drawerList('Profile', CupertinoIcons.profile_circled, context),
+            drawerList('Email', CupertinoIcons.mail, context),
           ],
         ),
       ),
@@ -36,12 +48,12 @@ class DrawerPage extends StatelessWidget {
   }
 }
 
-Widget drawerList(String title, IconData icon) {
+Widget drawerList(String title, IconData icon, BuildContext context) {
   return ListTile(
-    leading: Icon(icon, color: Colors.white),
+    leading: Icon(icon, color: Theme.of(context).colorScheme.onSurface),
     title: Text(
       title,
-      style: TextStyle(color: Colors.white),
+      style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
       textScaleFactor: 1.2,
     ),
   );

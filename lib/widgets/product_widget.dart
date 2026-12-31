@@ -19,12 +19,12 @@ class ProductWidget extends StatelessWidget {
         final item = products[index];
         return Card(
           clipBehavior: Clip.antiAlias,
-          shadowColor: Colors.red,
-          elevation: 0.5,
+          shadowColor: Theme.of(context).shadowColor,
+          elevation: 0.9,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15),
           ),
-          color: Colors.white60,
+          color: Theme.of(context).shadowColor,
           child: InkWell(
             onTap: () {
               Navigator.push(
@@ -36,7 +36,9 @@ class ProductWidget extends StatelessWidget {
             },
             child: GridTile(
               header: Container(
-                decoration: BoxDecoration(color: Colors.deepPurple),
+                decoration: BoxDecoration(
+                    color: Colors.deepPurple
+                ),
                 padding: EdgeInsets.all(8),
                 child: Text(
                   item.title,
@@ -48,7 +50,7 @@ class ProductWidget extends StatelessWidget {
                 ),
               ),
               footer: Container(
-                color: Colors.white,
+                color: Theme.of(context).shadowColor,
                 padding: EdgeInsets.all(8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,12 +74,17 @@ class ProductWidget extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Text(item.description, maxLines: 2, softWrap: true),
+                    Text(item.description, maxLines: 2, softWrap: true,style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurface
+                    ),),
                   ],
                 ),
               ),
 
-              child: Image.network(item.thumbnail, fit: BoxFit.contain),
+              child: Hero(
+                tag: item.id,
+                child: Image.network(item.thumbnail, fit: BoxFit.contain),
+              ),
             ),
           ),
         );

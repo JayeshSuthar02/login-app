@@ -1,5 +1,5 @@
 import 'package:login_app/screens/auth/login_screen.dart';
-import 'package:login_app/widgets/themes.dart';
+import 'package:login_app/widgets/appTheme.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -11,8 +11,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: Mytheme.lightTheme(),
-      darkTheme: Mytheme.darkTheme(),
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
       debugShowCheckedModeBanner: false,
       home: LoginScreen(),
     );

@@ -46,11 +46,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 SizedBox(height: 20),
                 Text(
                   'Welcome ',
-                  style: TextStyle(
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  ),
+                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
                 ),
                 Form(
                   key: formkey,
